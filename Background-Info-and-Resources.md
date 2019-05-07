@@ -53,10 +53,34 @@ However, there are some differences between distributing on CRAN and distributin
 
 # Playing nice with others
 
-* [Style](http://adv-r.had.co.nz/Style.html). `dampack` uses the package `lintr` to enforce a version of this style guide.
+Software development is usually collaborative, which means that others need to be able to run your code, understand your code, and contribute. There are many aspects to this, including good communication, but I'll talk about the technical aspects first.
+
+## R considerations
+
+There are a few things that are important to consider within R itself: unit testing, code style, and comments.
+
+### Unit Testing
+
+Unit testing is an important part of software development. There's a slightly abstract [Wikipedia article](https://en.wikipedia.org/wiki/Unit_testing) which talks about the general philosophy.
+
+More practically, when writing a function/class/object in R, you want to be sure that it does what it's supposed to do. In addition, you want to be sure that your new changes don't break everything you've spent 6 months on! The solution to this is *unit testing*, in which you write a test alongside of each new function/class/object to make sure that it works.
+
+Hadley, once again, has a great introduction to testing: http://r-pkgs.had.co.nz/tests.html
+
+### Code Style
+
+Code style is just the way that code is formatted. Why care about being consistent with this?
+
+* without a consistent style, code that different people wrote can look very different - this can make the code base hard to understand
+* it's clear what different parts of the code do. As an example, if periods are only used in method names (`print.my_class()`), then we know that anything with a period is a method. 
+* easier reading
+
+In dampack, I've used the `lintr` package to require adherence to a version of this [style guide](http://adv-r.had.co.nz/Style.html). This has the potential to be annoying, but I think it will make for more interpretable code.
 
 ## Git
 
 ## Github
+
+
 
 ## Continuous Integration
