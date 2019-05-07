@@ -77,10 +77,33 @@ Code style is just the way that code is formatted. Why care about being consiste
 
 In dampack, I've used the `lintr` package to require adherence to a version of this [style guide](http://adv-r.had.co.nz/Style.html). This has the potential to be annoying, but I think it will make for more interpretable code.
 
-## Git
+## Other tools
 
-## Github
+### Git
 
+Git is what's known as a "version control" system, which is just what it sounds like: a way to control and keep track of versions of your code. This is essential for software development. Consider some scenarios:
 
+* I have a brilliant idea! I make big changes to my code to match this brilliant idea. Except...it turns out that it wasn't such a brilliant idea after all, and I broke everything. With Git, I can easily revert back to the earlier version of the code.
+* Steph (who lives in Iceland) is working on part A of `dampack`, and Tamika (who lives in Des Moines) is working on part B. However, they both have to change part C along the way. In addition, part C is used in parts D, E, and F. Yikes! How do we reconcile these two versions, while not breaking everything else? In Git, this is known as a "merge", and can be done relatively painlessly. Combined with Github, continuous integration, and unit testing, we can even be sure that almost the whole package still works after the changes.
 
-## Continuous Integration
+The Git team has a comprehensive introduction to Git called [Pro Git](https://git-scm.com/book/en/v2). I'd recommend the first 6 chapters to understand the lingo and the underlying theory.
+
+For a more practical introduction, Github has a nice [Git Handbook](https://guides.github.com/introduction/git-handbook/).
+
+### Github
+
+So if that's Git, what's Github? According to the [Github Git Handbook](https://guides.github.com/introduction/git-handbook/),
+
+> GitHub is a Git hosting repository that provides developers with tools to ship better code through command line features, issues (threaded discussions), pull requests, code review, or the use of a collection of free and for-purchase apps in the GitHub Marketplace.
+
+Basically, Github:
+
+* hosts Git repositorities on the internet
+* allows for discussion and easy collaboration
+* is very population
+
+There are others as well (like [Bitbucket](https://bitbucket.org/)), but Github is popular and easy to work with.
+
+They have a number of [online guides](https://guides.github.com/). I'd recommend starting with [Hello World](https://guides.github.com/activities/hello-world/) and then moving to the [Github flow](https://guides.github.com/introduction/flow/) - but feel free to check them all out!
+
+### Continuous Integration
