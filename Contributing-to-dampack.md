@@ -1,16 +1,3 @@
-# Background
-
-Hadley Wickham's book [R packages](http://r-pkgs.had.co.nz/) is an excellent introduction to nearly all of the topics you'll need to contribute to `dampack`. I'd recommend at least skimming the book before you start.
-
-In addition, Hadley's book [Advanced R](http://adv-r.had.co.nz/) is a great introduction to some of the things you'll need to understand all of the `dampack` code.
-
-Particularly important topics are:
-
-* [Functions](http://adv-r.had.co.nz/Functions.html). The building block of R packages.
-* [Style](http://adv-r.had.co.nz/Style.html). `dampack` uses the package `lintr` to enforce a version of this style guide.
-* [Object oriented programming in R](http://adv-r.had.co.nz/OO-essentials.html). `dampack` uses basic functionality of the S3 system of OO programming.
-* [Environments](http://adv-r.had.co.nz/Environments.html). This isn't as essential as the other 3 topics, but can be useful to understand how objects are stored and accessed within functions - see [this section](http://adv-r.had.co.nz/Environments.html#function-envs)
-
 # Contributing
 
 ## Getting Set Up
