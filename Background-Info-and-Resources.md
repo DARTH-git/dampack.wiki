@@ -49,7 +49,7 @@ Hadley Wickham's book [R packages](http://r-pkgs.had.co.nz/) is an excellent int
 
 There are several ways that R packages are distributed. The most official is the Comprehensive R Archive Network, or CRAN. When a user types `install.packages('ggplot2')`, R goes to CRAN and looks for ggplot2. The easy access is why we'll be submitting `dampack` to CRAN.
 
-However, there are some differences between distributing on CRAN and distributing via Github, for example. When you first submit your package, CRAN runs many tests on the package to make sure that it can be installed and contains all the necessary package files. If the package fails even one test, CRAN won't accept it! The "R packages" book has [a good chapter](http://r-pkgs.had.co.nz/check.html) on running the CRAN check on your computer.
+However, there are some differences between distributing on CRAN and distributing via GitHub, for example. When you first submit your package, CRAN runs many tests on the package to make sure that it can be installed and contains all the necessary package files. If the package fails even one test, CRAN won't accept it! The "R packages" book has [a good chapter](http://r-pkgs.had.co.nz/check.html) on running the CRAN check on your computer.
 
 # Playing nice with others
 
@@ -92,18 +92,45 @@ For a more practical introduction, Github has a nice [Git Handbook](https://guid
 
 ### Github
 
-So if that's Git, what's Github? According to the [Github Git Handbook](https://guides.github.com/introduction/git-handbook/),
+So if that's Git, what's GitHub? According to the [GitHub Git Handbook](https://guides.github.com/introduction/git-handbook/),
 
 > GitHub is a Git hosting repository that provides developers with tools to ship better code through command line features, issues (threaded discussions), pull requests, code review, or the use of a collection of free and for-purchase apps in the GitHub Marketplace.
 
-Basically, Github:
+Basically, GitHub:
 
 * hosts Git repositorities on the internet
 * allows for discussion and easy collaboration
-* is very population
+* is very popular
 
-There are others as well (like [Bitbucket](https://bitbucket.org/)), but Github is popular and easy to work with.
+There are others as well (like [Bitbucket](https://bitbucket.org/)), but GitHub is popular and easy to work with.
 
 They have a number of [online guides](https://guides.github.com/). I'd recommend starting with [Hello World](https://guides.github.com/activities/hello-world/) and then moving to the [Github flow](https://guides.github.com/introduction/flow/) - but feel free to check them all out!
 
+In this project, we basically try to follow the "GitHub flow", which means that, to add a new feature or fix a bug:
+
+1) create a new branch off `master`
+2) push your changes to that branch
+3) once you're ready, open a pull request and make sure all the tests pass (see below)
+4) merge your branch to `master` (or ask someone else to do it, if you don't have sufficient privileges)
+
 ### Continuous Integration
+
+In step (3) of the Github flow, I mentioned "tests". How are these tests run on GitHub, and what kind of tests are they?
+
+To answer the first question: GitHub supports several "continuous integration" services, which can do a lot of things. In the `dampack` project, we just use them for one thing: to automatically run the unit tests and the CRAN checks for the `dampack` package.
+
+To motivate this, consider Steph and Tamika again. Let's say that Steph has been working on the `master` branch of `dampack`, and Tamika has a great idea. So, Tamika goes through the GitHub flow: she creates a new branch (`great-idea`), pushes her changes, and opens a pull request. Now, how does Steph know that Tamika's idea doesn't break the rest of `dampack`?
+
+First, if Steph knows every single piece of code that the change could potentially affect, she could determine if the new feature would break anything. But that is unrealistic, especially for larger projects.
+
+Second, Steph could fetch the `great-idea` branch from Github, re-build the package, run all the tests, and request changes if things don't work. But this takes a lot of time! Imagine if Steph was reviewing 4-5 pull requests a day. That would be a lot of work.
+
+Finally, what if the repository needs to be tested on Windows, macOS, and Linux? Coordinating all of that would be fairly difficult. 
+
+Continuous integration services, like [Travis CI](travis-ci.org), automate this process. Travis CI is used for `dampack`, and is well-supported on GitHub. In `dampack`, with every push to every branch, Travis CI will run all of the unit tests and the CRAN checks. That way, if you are reviewing a pull request, you'll be able to see if it plays well with the "canonical version" of the code (usually the master branch).
+
+
+
+
+
+
