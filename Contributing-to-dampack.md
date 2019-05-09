@@ -16,7 +16,9 @@ devtools::install_github("DARTH-git/dampack", dependencies = TRUE)
 
 That should install all of the necessary packages to run `dampack` and its tests.
 
-There are three important stages in package development, each of which you should do before changing anything:
+There are three important stages in R package development, each of which you should do before changing anything on GitHub:
+
+# R Package Workflow
 
 ## Build
 
@@ -37,3 +39,18 @@ After building the package, you can run all of the unit tests in the package wit
 Another step in CRAN deployment is package checking. CRAN requires that all submitted packages pass a series of tests. To "check" the package, click "Check" or type Ctrl/Cmd + Shift + E.
 
 When making a change, it's important to ensure that your changes don't break anything. So, it's recommended to run each of the three steps above after each major change. If something breaks, fix it!
+
+# GitHub Flow and All Together
+
+Also, follow the [Github flow](https://guides.github.com/introduction/flow/). So, all together, the package development process is something like:
+
+1. create a branch (I usually create a local branch first)
+2. make a code change, usually including writing new unit tests
+3. build the package (Ctrl/Cmd + Shift + B)
+4. test the package (Ctrl/Cmd + Shift + T)
+5. check the package (Ctrl/Cmd + Shift + E)
+6. repeat 2-5 until you are satisfied with the change
+7. push to GitHub - the remote branch on GitHub should have the same name as the local branch
+8. open a pull request. request comments and reviews as necessary
+9. wait for Travis CI to run the tests.
+10. if the Travis build passes, great! otherwise, go back to step 2
