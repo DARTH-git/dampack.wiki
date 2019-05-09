@@ -127,7 +127,7 @@ Second, Steph could fetch the `great-idea` branch from Github, re-build the pack
 
 Finally, what if the repository needs to be tested on Windows, macOS, and Linux? Coordinating all of that would be fairly difficult. 
 
-Continuous integration services, like [Travis CI](travis-ci.org), automate this process. Travis CI is used for `dampack`, and is well-supported on GitHub. In `dampack`, with every push to every branch, Travis CI will run all of the unit tests and the CRAN checks. That way, if you are reviewing a pull request, you'll be able to see if it plays well with the "canonical version" of the code (usually the master branch).
+Continuous integration services, like [Travis CI](travis-ci.org), automate this process. Travis CI is used for `dampack`, and is well-supported on GitHub. In `dampack`, with every push to every branch, Travis CI will run all of the unit tests and the CRAN checks on macOS and Linux (R on Windows isn't currently supported on Travis). That way, if you are reviewing a pull request, you'll be able to see if it plays well with the "canonical version" of the code (usually the master branch).
 
 
 
