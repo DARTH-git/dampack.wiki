@@ -2,7 +2,16 @@
 
 ## Getting Set Up
 
-You'll need `devtools`:
+Make sure the following are installed on your computer:
+* R (version >= 3.4) - https://www.r-project.org/
+* RStudio: https://www.rstudio.com/products/rstudio/download/
+* Git: https://git-scm.com/downloads
+* Optional: a graphical user interface for working with Git. I wouldn't recommend the built-in Git tools in RStudio: they are slow and clunky. It's easier to use the terminal within RStudio, if you don't need/want a GUI.
+    * Sourcetree: https://www.sourcetreeapp.com/
+    * GitHub Desktop: https://desktop.github.com/
+
+
+Within R, you'll need to install `devtools`:
 
 ```r
 install.packages("devtools")
